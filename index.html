@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CrowdWise India</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body data-theme="dark">
+    <div class="bg-blur blur-one"></div>
+    <div class="bg-blur blur-two"></div>
+
+    <header class="navbar">
+        <div class="logo">🏟️ CrowdWise India</div>
+
+        <div class="nav-actions">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                🌙
+            </button>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#assistant">Assistant</a>
+            <a href="#map">Map</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-left">
+                <p class="tag">Physical Event Experience • Indian Cricket Events</p>
+                <h1>Smart + Predictive Stadium Assistant</h1>
+                <p class="subtitle">
+                    Reduce crowd chaos, predict congestion before it happens, optimize movement,
+                    and improve the fan experience at large Indian sporting events.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#assistant" class="primary-btn">Try the Assistant</a>
+                    <a href="#features" class="secondary-btn">Explore Features</a>
+                </div>
+
+                <div class="hero-chips">
+                    <span>🔮 Predictive Guidance</span>
+                    <span>🚪 Exit Intelligence</span>
+                    <span>🍔 Queue Optimization</span>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="dashboard-card">
+                    <div class="dashboard-top">
+                        <p>Live Match Day Snapshot</p>
+                        <span class="live-pill">● Active</span>
+                    </div>
+
+                    <div class="mini-panel-grid">
+                        <div class="mini-panel">
+                            <p>Gate Rush</p>
+                            <h3>High</h3>
+                            <span class="danger-text">Gate 1 crowded</span>
+                        </div>
+                        <div class="mini-panel">
+                            <p>Food Queue</p>
+                            <h3>Medium</h3>
+                            <span class="warning-text">Break incoming</span>
+                        </div>
+                        <div class="mini-panel">
+                            <p>Exit Prediction</p>
+                            <h3>High</h3>
+                            <span class="info-text">Match ending soon</span>
+                        </div>
+                        <div class="mini-panel">
+                            <p>Action</p>
+                            <h3>Move Now</h3>
+                            <span class="success-text">Use Gate 5</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card reveal">
+                <div class="stat-icon">📍</div>
+                <h3>Current Crowd</h3>
+                <p>Analyze ongoing congestion in real time</p>
+            </div>
+            <div class="stat-card reveal">
+                <div class="stat-icon">🧠</div>
+                <h3>CrowdSense</h3>
+                <p>Predict what is likely to happen next</p>
+            </div>
+            <div class="stat-card reveal">
+                <div class="stat-icon">⚡</div>
+                <h3>Action Engine</h3>
+                <p>Move now, wait, or avoid intelligently</p>
+            </div>
+        </section>
+
+        <section id="assistant" class="assistant-section">
+            <div class="section-title center-title">
+                <p class="mini-tag">Smart Assistant</p>
+                <h2>Get a Stadium Recommendation</h2>
+                <p>Enter your situation and CrowdWise India will guide you with predictive logic.</p>
+            </div>
+
+            <div class="assistant-grid">
+                <div class="form-card glass-card reveal">
+                    <div class="card-head">
+                        <h3>🎯 Match-Day Input</h3>
+                        <p>Tell the assistant what is happening around you.</p>
+                    </div>
+
+                    <form id="crowdForm">
+                        <div class="form-group">
+                            <label for="location">Current Location</label>
+                            <select id="location" required>
+                                <option value="">Select location</option>
+                                <option>Gate 1</option>
+                                <option>Gate 3</option>
+                                <option>Gate 5</option>
+                                <option>Block A</option>
+                                <option>Block B</option>
+                                <option>Block C</option>
+                                <option>North Food Court</option>
+                                <option>East Washroom</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="need">Need / Destination</label>
+                            <select id="need" required>
+                                <option value="">Select need</option>
+                                <option value="entry">Entry</option>
+                                <option value="food">Food</option>
+                                <option value="washroom">Washroom</option>
+                                <option value="exit">Exit</option>
+                                <option value="medical">Medical</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="crowd">Current Crowd Level</label>
+                            <select id="crowd" required>
+                                <option value="">Select crowd level</option>
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phase">Event Phase</label>
+                            <select id="phase" required>
+                                <option value="">Select event phase</option>
+                                <option value="before">Before Match</option>
+                                <option value="mid">Mid-Innings</option>
+                                <option value="timeout">Strategic Timeout</option>
+                                <option value="ending">Match Ending</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="priority">User Priority</label>
+                            <select id="priority" required>
+                                <option value="">Select priority</option>
+                                <option value="fastest">Fastest</option>
+                                <option value="least-crowded">Least Crowded</option>
+                                <option value="nearest">Nearest</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="primary-btn full-btn" id="analyzeBtn">
+                            Analyze Situation
+                        </button>
+                    </form>
+                </div>
+
+                <div class="result-card glass-card reveal" id="resultCard">
+                    <div class="result-header">
+                        <div>
+                            <h3>Assistant Output</h3>
+                            <p class="result-subtext">Smart response based on live user context</p>
+                        </div>
+                        <span id="actionBadge" class="action-badge neutral">Awaiting Input</span>
+                    </div>
+
+                    <div class="result-block">
+                        <p class="label">Recommendation</p>
+                        <p id="recommendation">Your smart route and guidance will appear here.</p>
+                    </div>
+
+                    <div class="result-grid">
+                        <div class="mini-result">
+                            <p class="label">Current Crowd</p>
+                            <p id="currentCrowd">—</p>
+                        </div>
+                        <div class="mini-result">
+                            <p class="label">Predicted Crowd</p>
+                            <p id="predictedCrowd">—</p>
+                        </div>
+                        <div class="mini-result">
+                            <p class="label">Estimated Wait</p>
+                            <p id="waitTime">—</p>
+                        </div>
+                        <div class="mini-result">
+                            <p class="label">Suggested Route</p>
+                            <p id="route">—</p>
+                        </div>
+                    </div>
+
+                    <div class="prediction-box">
+                        <h4>🔮 CrowdSense Prediction</h4>
+                        <p id="predictionText">
+                            CrowdSense will predict whether congestion is likely to rise soon.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="map" class="map-section">
+            <div class="section-title center-title">
+                <p class="mini-tag">Venue Intelligence</p>
+                <h2>Mini Stadium Zone Map</h2>
+                <p>Understand how CrowdWise views the venue for navigation and decision-making.</p>
+            </div>
+
+            <div class="map-layout">
+                <div class="stadium-map glass-card reveal">
+                    <div class="map-shell">
+                        <div class="map-stand top">North Stand</div>
+
+                        <div class="map-grid">
+                            <div class="zone gate" data-zone="Gate 1">Gate 1</div>
+                            <div class="zone block" data-zone="Block A">Block A</div>
+                            <div class="zone food" data-zone="Food Court">Food Court</div>
+
+                            <div class="zone gate" data-zone="Gate 3">Gate 3</div>
+                            <div class="zone center-pitch" data-zone="Pitch">Pitch</div>
+                            <div class="zone washroom" data-zone="Washroom">Washroom</div>
+
+                            <div class="zone gate highlight-route" data-zone="Gate 5">Gate 5</div>
+                            <div class="zone medical" data-zone="Medical Camp">Medical Camp</div>
+                            <div class="zone exit highlight-route" data-zone="Exit Route">Exit Route</div>
+                        </div>
+
+                        <div class="route-note">
+                            <span class="route-dot"></span>
+                            Recommended smart route example: <strong>Gate 5 → Exit Route</strong>
+                        </div>
+
+                        <div class="map-stand bottom">South Stand</div>
+                    </div>
+                </div>
+
+                <div class="map-info glass-card reveal">
+                    <h3>How CrowdSense Uses This</h3>
+                    <p>
+                        CrowdWise evaluates user location, destination, crowd level, and match phase
+                        to recommend safer gates, lower-wait facilities, and better-timed movement.
+                    </p>
+
+                    <div class="map-legend">
+                        <div class="legend-item">
+                            <span class="legend-color gate-color"></span>
+                            <p>Entry / Gate Zones</p>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color block-color"></span>
+                            <p>Seating Blocks</p>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color food-color"></span>
+                            <p>Food Areas</p>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color washroom-color"></span>
+                            <p>Washroom Access</p>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color medical-color"></span>
+                            <p>Emergency Support</p>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color exit-color"></span>
+                            <p>Exit Optimization</p>
+                        </div>
+                    </div>
+
+                    <div class="map-tip-box">
+                        <h4>💡 Smart Tip</h4>
+                        <p id="mapTipText">
+                            During match ending, CrowdWise usually prefers Gate 5 and less central exit corridors to
+                            reduce congestion.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="features-section">
+            <div class="section-title center-title">
+                <p class="mini-tag">Key Features</p>
+                <h2>Built for Indian Stadium Reality</h2>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card reveal">
+                    <div class="feature-icon">🧭</div>
+                    <h3>Smart Navigation</h3>
+                    <p>Suggests better gates, routes, and service areas based on user context.</p>
+                </div>
+
+                <div class="feature-card reveal">
+                    <div class="feature-icon">🍔</div>
+                    <h3>Queue Optimization</h3>
+                    <p>Helps reduce time wasted at food stalls and washrooms.</p>
+                </div>
+
+                <div class="feature-card reveal">
+                    <div class="feature-icon">🚪</div>
+                    <h3>Exit Intelligence</h3>
+                    <p>Advises safer exits during post-match crowd rush.</p>
+                </div>
+
+                <div class="feature-card reveal">
+                    <div class="feature-icon">🔮</div>
+                    <h3>Predictive Congestion</h3>
+                    <p>Forecasts crowd build-up during key match phases like breaks and endings.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="services-section">
+            <div class="section-title center-title">
+                <p class="mini-tag">Quick Zones</p>
+                <h2>Common Venue Services</h2>
+            </div>
+
+            <div class="service-grid">
+                <button class="service-card reveal quick-fill" data-need="entry">🚪 Gate Access</button>
+                <button class="service-card reveal quick-fill" data-need="food">🍟 Food Stalls</button>
+                <button class="service-card reveal quick-fill" data-need="washroom">🚻 Washrooms</button>
+                <button class="service-card reveal quick-fill" data-need="medical">🏥 Medical Camp</button>
+                <button class="service-card reveal quick-fill" data-need="entry">🛟 Help Desk</button>
+                <button class="service-card reveal quick-fill" data-need="exit">➡️ Exit Routes</button>
+            </div>
+        </section>
+
+        <section id="about" class="about-section glass-card reveal">
+            <div class="section-title">
+                <p class="mini-tag">Why This Matters</p>
+                <h2>Improving Physical Event Experience in India</h2>
+            </div>
+            <p>
+                Large Indian cricket venues often experience heavy crowd pressure at entry gates,
+                food courts, washrooms, and exits. CrowdWise India improves attendee safety and
+                convenience by combining current crowd analysis with predictive guidance, helping
+                users decide whether to move now, wait, or avoid specific areas.
+            </p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>CrowdWise India • Built for the PromptWars Physical Event Experience challenge.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
